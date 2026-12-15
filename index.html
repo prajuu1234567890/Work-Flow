@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Task Manager</title>
+
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>TaskFlow</span>
+            </div>
+
+            <p class="menu-title">MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="#overview" class="nav-link active">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+
+                <a href="#addTaskSection" class="nav-link">
+                    <i class="fa-solid fa-plus"></i>
+                    Add New Task
+                </a>
+
+                <a href="#tasksSection" class="nav-link">
+                    <i class="fa-solid fa-list-check"></i>
+                    My Tasks
+                </a>
+
+                <a href="#analytics" class="nav-link">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Analytics
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-profile">
+                    <div class="profile-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <div>
+                        <h4>My Workspace</h4>
+                        <p>Personal Account</p>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="container">
+
+                <!-- Header -->
+                <header class="header" id="overview">
+                    <div>
+                        <p class="welcome-text">WELCOME BACK 👋</p>
+                        <h1>My Task Manager</h1>
+                        <p>Organize your work and achieve your goals.</p>
+                    </div>
+
+                    <div class="header-right">
+                        <div class="date-box">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span id="currentDate"></span>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dashboard Cards -->
+                <section class="stats-container">
+
+                    <div class="stat-card total-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <span>Total Tasks</span>
+                        </div>
+                        <h2 id="totalTasks">0</h2>
+                        <p>All tasks in workspace</p>
+                    </div>
+
+                    <div class="stat-card completed-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </div>
+                            <span>Completed Tasks</span>
+                        </div>
+                        <h2 id="completedTasks">0</h2>
+                        <p>Successfully completed</p>
+                    </div>
+
+                    <div class="stat-card pending-card">
+                        <div class="stat-top">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <span>Pending Tasks</span>
+                        </div>
+                        <h2 id="pendingTasks">0</h2>
+                        <p>Tasks waiting for action</p>
+                    </div>
+
+                </section>
+
+                <!-- Add Task -->
+                <section class="task-section" id="addTaskSection">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-label">GET STARTED</span>
+                            <h2>Add New Task</h2>
+                        </div>
+                        <i class="fa-solid fa-pen-to-square heading-icon"></i>
+                    </div>
+
+                    <form id="taskForm">
+
+                        <div class="form-group">
+                            <label for="taskInput">Task Name</label>
+                            <input
+                                type="text"
+                                id="taskInput"
+                                placeholder="What do you need to do?"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taskDate">Due Date</label>
+                            <input
+                                type="date"
+                                id="taskDate"
+                                required
+                            >
+                        </div>
+
+                        <button type="submit" id="submitBtn">
+                            <i class="fa-solid fa-plus"></i>
+                            Add Task
+                        </button>
+
+                    </form>
+
+                </section>
+
+                <!-- Task List -->
+                <section class="task-section" id="tasksSection">
+
+                    <div class="task-heading">
+                        <div>
+                            <span class="section-label">YOUR WORKSPACE</span>
+                            <h2>My Tasks</h2>
+                        </div>
+
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search tasks..."
+                        >
+                    </div>
+
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All Tasks</button>
+                        <button class="filter-btn" data-filter="pending">Pending</button>
+                        <button class="filter-btn" data-filter="completed">Completed</button>
+                    </div>
+
+                    <div id="taskList" class="task-list">
+                        <p class="empty-message">No tasks added yet.</p>
+                    </div>
+
+                </section>
+
+                <!-- Analytics -->
+                <section class="graph-section" id="analytics">
+
+                    <div class="section-heading">
+                        <div>
+                            <span class="section-label">PERFORMANCE</span>
+                            <h2>Task Analytics</h2>
+                        </div>
+                        <i class="fa-solid fa-chart-line heading-icon"></i>
+                    </div>
+
+                    <div class="graphs-container">
+
+                        <div class="graph-card">
+                            <h3>Completed Tasks Graph</h3>
+                            <canvas id="completedChart"></canvas>
+                        </div>
+
+                        <div class="graph-card">
+                            <h3>Pending Tasks Graph</h3>
+                            <canvas id="pendingChart"></canvas>
+                        </div>
+
+                        <div class="graph-card">
+                            <h3>Total Tasks Overview</h3>
+                            <canvas id="totalChart"></canvas>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <footer>
+                    <p>© 2026 TaskFlow. All rights reserved.</p>
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
